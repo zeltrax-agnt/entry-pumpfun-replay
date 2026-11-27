@@ -73,7 +73,7 @@ export const DEFAULT_PARAMS: Params = {
   minBuySol: 0.02,
   minAgeSlots: 100,
   maxAgeSlots: 200,
-  minEntryMult: 2.0,
+  minEntryMult: 1.8,
   nearPeakKeep: 0.95,
   minTrades: 10,
   minUsers: 8,

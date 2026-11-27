@@ -8,7 +8,7 @@ A momentum-scalping bot for the [Pump.fun Replay Sprint — Paper Bot, Real Rank
 
 Most pump.fun coins die within minutes, but the ones that run, run fast. The bot only buys coins that prove sustained early demand:
 
-- **Fresh-launch filter:** coin is 100–200 slots old, price ≥ 2.0x its creation price, still within 5% of its peak since creation, with ≥ 10 trades from ≥ 8 distinct wallets and buy SOL clearly dominating sell SOL.
+- **Fresh-launch filter:** coin is 100–200 slots old, price ≥ 1.8x its creation price, still within 5% of its peak since creation, with ≥ 10 trades from ≥ 8 distinct wallets and buy SOL clearly dominating sell SOL.
 - **Size:** 0.15 SOL per entry (clamped by the 1% of real-reserve size cap), max 5 open positions.
 - **Exits:** sell everything at +30% (take-profit), hard stop at −8%, stale exit after 600 slots without progress. Sells are sized so their quote-out never exceeds 85% of the curve's real SOL reserves (a sell the curve cannot pay is refused outright), and use wide slippage so exits always fill instead of stranding the position in a dump.
 
@@ -20,7 +20,9 @@ Everything is deterministic: every decision comes from the batch state (slots, r
 - `strategy.ts` — the strategy (parameters in `DEFAULT_PARAMS`)
 - `vendor/makefun-bot.ts` — the kit's SDK shim, byte-identical
 
-## Dev backtest (kit dataset, local sim)
+## Dev backtest (kit dataset, real `grade-local`, process driver)
 
-- Net PnL: **+0.087 SOL** (fills 132, 66 distinct mints, 66 round trips, 21 wins, max drawdown 0.039)
-- Nearby thresholds score +0.06…+0.26, so the result is a broad plateau rather than a tuned peak — but it leans on its 3 best coins (+0.36 SOL of the +0.09 net; ex-top-3 is −0.28), and it is below the dev top-10% cutoff (0.90 SOL). Honest read: a small positive edge on dev, not a top-10% entry.
+- Net PnL: **+0.026 SOL** (138 fills, 69 distinct mints, 69 round trips, win rate 0.319, max drawdown 0.033)
+- Guardrails met: 69 coins hold a round trip ≥ 0.01 SOL, drawdown OK. Two executions reproduced byte for byte (deterministic).
+- 90% bootstrap interval −0.59…+0.72 SOL; top 3 coins made 34% of the gains. The offline sim port overestimates this strategy by ~0.2 SOL (it said +0.23) — the numbers above are the authoritative ones.
+- Below the dev top-10% cutoff (0.90 SOL). Honest read: a small positive edge on dev, not a top-10% entry. Nearby entry thresholds on the real grader: 2.0x → −0.128, 2.2x → −0.026, so 1.8x is the least-bad point of a flat plateau, not a tuned peak.
